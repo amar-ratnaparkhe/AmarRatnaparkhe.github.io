@@ -1,1 +1,561 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amar Ratnaparkhe | BIM Portfolio</title>
+
+<style>
+:root {
+  --bg: #090a13;
+  --panel: #10121d;
+  --cyan: #20b8d2;
+  --white: #f5f5fa;
+  --muted: #a5a8ba;
+  --border: #252735;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.7;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.container {
+  width: 84%;
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* NAVIGATION */
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(9,10,19,.97);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 58px;
+}
+
+.logo {
+  font-family: monospace;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 28px;
+}
+
+.nav-links a {
+  font-family: monospace;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.nav-links a:hover {
+  color: var(--cyan);
+}
+
+/* HERO */
+
+.hero {
+  padding: 85px 0 35px;
+  min-height: 510px;
+}
+
+.eyebrow {
+  color: var(--cyan);
+  font-family: monospace;
+  font-size: 12px;
+  letter-spacing: 4px;
+  margin-bottom: 20px;
+}
+
+h1 {
+  font-size: clamp(38px, 7vw, 76px);
+  line-height: 1.1;
+  font-weight: 900;
+  letter-spacing: -2px;
+}
+
+.subtitle {
+  font-family: monospace;
+  letter-spacing: 5px;
+  color: #c5c5d1;
+  font-size: 12px;
+  margin: 20px 0;
+}
+
+.line {
+  width: 36px;
+  height: 2px;
+  background: var(--cyan);
+  margin: 20px 0;
+}
+
+.intro {
+  max-width: 570px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 28px;
+}
+
+.tag {
+  border: 1px solid var(--cyan);
+  padding: 5px 12px;
+  font-family: monospace;
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: var(--cyan);
+}
+
+/* CONTACT STRIP */
+
+.contact-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  border-top: 1px solid var(--border);
+  padding: 25px 0;
+  font-family: monospace;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* SECTIONS */
+
+section {
+  padding: 75px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.section-label {
+  font-family: monospace;
+  color: var(--cyan);
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+h2 {
+  font-size: 32px;
+  margin: 10px 0 30px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 25px;
+  transition: .3s;
+}
+
+.card:hover {
+  border-color: var(--cyan);
+  transform: translateY(-4px);
+}
+
+.card h3 {
+  color: var(--white);
+  font-size: 17px;
+  margin-bottom: 12px;
+}
+
+.card p, .card li {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.card ul {
+  padding-left: 20px;
+  margin-top: 12px;
+}
+
+.card .category {
+  color: var(--cyan);
+  font-family: monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+/* SKILLS */
+
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.skill {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 12px 20px;
+  font-family: monospace;
+  font-size: 12px;
+  color: var(--cyan);
+}
+
+/* EXPERIENCE */
+
+.timeline {
+  border-left: 2px solid var(--cyan);
+  padding-left: 25px;
+}
+
+.timeline-item {
+  margin-bottom: 30px;
+}
+
+.timeline-item h3 {
+  font-size: 18px;
+}
+
+.timeline-item .date {
+  color: var(--cyan);
+  font-family: monospace;
+  font-size: 11px;
+}
+
+.timeline-item p {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+/* FOOTER */
+
+footer {
+  padding: 40px 0;
+  text-align: center;
+  color: var(--muted);
+  font-family: monospace;
+  font-size: 12px;
+}
+
+.highlight {
+  color: var(--cyan);
+}
+
+.btn {
+  display: inline-block;
+  border: 1px solid var(--cyan);
+  color: var(--cyan);
+  padding: 10px 22px;
+  margin-top: 20px;
+  font-family: monospace;
+  font-size: 12px;
+}
+
+.btn:hover {
+  background: var(--cyan);
+  color: var(--bg);
+}
+
+@media(max-width: 700px) {
+  .container {
+    width: 90%;
+  }
+
+  .nav-content {
+    flex-direction: column;
+    padding: 12px 0;
+    gap: 12px;
+  }
+
+  .nav-links {
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .nav-links a {
+    font-size: 9px;
+  }
+
+  .hero {
+    padding-top: 60px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  h2 {
+    font-size: 26px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<nav>
+  <div class="container nav-content">
+    <div class="logo">AR · BIM</div>
+    <div class="nav-links">
+      <a href="#automation">Dynamo</a>
+      <a href="#plugins">Plugins</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+
+<header class="container hero">
+  <div class="eyebrow">— &nbsp; BIM PROFESSIONAL · INDIA</div>
+
+  <h1>AMAR RATNAPARKHE</h1>
+
+  <div class="subtitle">BUILDING INFORMATION MODELING</div>
+
+  <div class="line"></div>
+
+  <p class="intro">
+    BIM professional with 8 years of total professional experience,
+    combining architectural and structural BIM delivery,
+    international project exposure, team coordination and
+    an interest in BIM automation and digital delivery.
+  </p>
+
+  <div class="tags">
+    <span class="tag">REVIT</span>
+    <span class="tag">NAVISWORKS</span>
+    <span class="tag">DYNAMO</span>
+    <span class="tag">PYREVIT</span>
+    <span class="tag">POWER BI</span>
+    <span class="tag">STRUCTURAL BIM</span>
+    <span class="tag">ARCHITECTURAL BIM</span>
+  </div>
+</header>
+
+<div class="container contact-strip">
+  <span>• INDIA</span>
+  <span>• BIM & DIGITAL DELIVERY</span>
+  <span>• <a href="https://www.linkedin.com/in/amar-ratnaparkhe-134846207/" target="_blank">LINKEDIN</a></span>
+</div>
+
+<!-- DYNAMO -->
+
+<section id="automation">
+  <div class="container">
+    <div class="section-label">01 / AUTOMATION</div>
+    <h2>Dynamo & BIM Automation</h2>
+
+    <div class="grid">
+
+      <div class="card">
+        <div class="category">DYNAMO · REVIT</div>
+        <h3>Automated Sheet Management</h3>
+        <p>
+          Exploring automated sheet creation, sheet numbering,
+          naming and validation workflows using Dynamo and Excel.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="category">PYREVIT · REVIT API</div>
+        <h3>Revit Model Health Report</h3>
+        <p>
+          Developing a model health reporting workflow to
+          investigate views, sheets, rooms, imported elements
+          and model warnings.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="category">BIM PRODUCTIVITY</div>
+        <h3>Batch View & Sheet Automation</h3>
+        <p>
+          Exploring automated view renaming, sheet generation
+          and repetitive documentation tasks.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="category">BIM DATA</div>
+        <h3>Excel & Power BI Reporting</h3>
+        <p>
+          Exploring BIM resource tracking, workload reporting,
+          productivity dashboards and project data visualization.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PLUGINS -->
+
+<section id="plugins">
+  <div class="container">
+    <div class="section-label">02 / TECHNICAL PROJECTS</div>
+    <h2>Revit & BIM Tools</h2>
+
+    <div class="grid">
+
+      <div class="card">
+        <div class="category">PYREVIT</div>
+        <h3>Model Health Tool</h3>
+        <p>
+          Learning Revit API and pyRevit development
+          through model inspection and quality reporting.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="category">DYNAMO</div>
+        <h3>Documentation Automation</h3>
+        <p>
+          Workflow development for batch operations,
+          view management and sheet creation.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+
+<section id="experience">
+  <div class="container">
+    <div class="section-label">03 / PROFESSIONAL JOURNEY</div>
+    <h2>Work Experience</h2>
+
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="date">2026</div>
+        <h3>Senior Engineer – Structural BIM</h3>
+        <p>Qubatic Engineers Pvt. Ltd.</p>
+        <p>
+          Structural BIM delivery for UK projects,
+          team coordination, Revit model management,
+          multidisciplinary coordination, Navisworks
+          clash reviews and quality checks.
+        </p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="date">PREVIOUS EXPERIENCE</div>
+        <h3>Structural BIM Engineer</h3>
+        <p>Neilsoft</p>
+        <p>
+          Structural BIM project experience, Revit modelling
+          and international project delivery.
+        </p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="date">EARLIER EXPERIENCE</div>
+        <h3>Architectural & Structural BIM</h3>
+        <p>Previous BIM project experience</p>
+        <p>
+          Architectural and structural modelling,
+          international project exposure, coordination
+          and BIM documentation.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+
+<section id="skills">
+  <div class="container">
+    <div class="section-label">04 / TECHNICAL CAPABILITIES</div>
+    <h2>Skills & Technologies</h2>
+
+    <div class="skills">
+      <span class="skill">Autodesk Revit</span>
+      <span class="skill">Navisworks Manage</span>
+      <span class="skill">Dynamo</span>
+      <span class="skill">pyRevit</span>
+      <span class="skill">Revit API – Learning</span>
+      <span class="skill">Python – Learning</span>
+      <span class="skill">Power BI</span>
+      <span class="skill">AutoCAD</span>
+      <span class="skill">Scan to BIM</span>
+      <span class="skill">BIM Coordination</span>
+      <span class="skill">BIM QA/QC</span>
+      <span class="skill">Team Leadership</span>
+      <span class="skill">ISO 19650 – Learning</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+  <div class="container">
+    <div class="section-label">05 / GET IN TOUCH</div>
+    <h2>Let's Connect</h2>
+
+    <p class="intro">
+      Interested in BIM automation, digital delivery,
+      international BIM projects and professional
+      collaboration.
+    </p>
+
+    <a class="btn"
+       href="https://www.linkedin.com/in/amar-ratnaparkhe-134846207/"
+       target="_blank">
+       CONNECT ON LINKEDIN →
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    © 2026 AMAR RATNAPARKHE
+    <br>
+    <span class="highlight">BUILDING BETTER BIM WORKFLOWS.</span>
+  </div>
+</footer>
+
+</body>
+</html>
+
