@@ -4,558 +4,790 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Amar Ratnaparkhe | BIM Portfolio</title>
+<meta name="theme-color" content="#090e19">
+<meta name="description" content="Amar Ratnaparkhe - BIM Engineering, Digital Delivery and Automation Portfolio.">
+<title>Amar Ratnaparkhe | BIM Digital Studio</title>
 
 <style>
 :root {
-  --bg: #090a13;
-  --panel: #10121d;
-  --cyan: #20b8d2;
-  --white: #f5f5fa;
-  --muted: #a5a8ba;
-  --border: #252735;
+  --bg:#090e19;
+  --surface:#101a2a;
+  --surface2:#142236;
+  --cyan:#19c5d9;
+  --blue:#477dff;
+  --white:#f3f7fc;
+  --muted:#9aa9bd;
+  --border:rgba(155,185,220,.15);
+  --radius:15px;
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  scroll-behavior: smooth;
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:85px}
+body{
+  background:var(--bg);color:var(--white);
+  font-family:Inter,Arial,sans-serif;
+  line-height:1.7;overflow-x:hidden
 }
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.container{width:min(1120px,88%);margin:auto}
+::selection{background:var(--cyan);color:#06101a}
 
-body {
-  background: var(--bg);
-  color: var(--white);
-  font-family: Arial, Helvetica, sans-serif;
-  line-height: 1.7;
-}
+/* BACKGROUND */
 
-a {
-  color: inherit;
-  text-decoration: none;
+body:before{
+  content:"";position:fixed;inset:0;z-index:-2;
+  background-image:
+  linear-gradient(rgba(25,197,217,.035) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(25,197,217,.035) 1px,transparent 1px);
+  background-size:45px 45px;
+  mask-image:linear-gradient(to bottom,black,transparent 85%);
 }
-
-.container {
-  width: 84%;
-  max-width: 1200px;
-  margin: auto;
+.glow{
+  position:absolute;width:380px;height:380px;
+  border-radius:50%;filter:blur(110px);
+  background:rgba(25,197,217,.12);
+  pointer-events:none;z-index:-1;
 }
+.glow.one{top:100px;right:-180px}
+.glow.two{top:1000px;left:-200px;background:rgba(71,125,255,.12)}
 
 /* NAVIGATION */
 
-nav {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background: rgba(9,10,19,.97);
-  border-bottom: 1px solid var(--border);
+nav{
+  position:sticky;top:0;z-index:100;
+  background:rgba(9,14,25,.9);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border)
+}
+.navbar{
+  min-height:76px;display:flex;
+  justify-content:space-between;align-items:center;
+  gap:20px
+}
+.logo{font-weight:800;letter-spacing:2px;font-size:17px}
+.logo span{color:var(--cyan)}
+.navlinks{display:flex;gap:25px;align-items:center}
+.navlinks a{
+  color:var(--muted);font-size:11px;
+  font-family:monospace;letter-spacing:1px;
+  transition:.25s
+}
+.navlinks a:hover,.navlinks a.active{color:var(--cyan)}
+.menu{
+  display:none;background:none;border:1px solid var(--border);
+  color:var(--white);padding:7px 12px;border-radius:7px;
+  cursor:pointer
 }
 
-.nav-content {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  min-height: 58px;
-}
+/* BUTTONS */
 
-.logo {
-  font-family: monospace;
-  font-weight: bold;
-  letter-spacing: 3px;
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  gap:8px;padding:12px 20px;border-radius:7px;
+  border:1px solid var(--cyan);color:var(--cyan);
+  font-family:monospace;font-size:12px;
+  transition:.3s;cursor:pointer;background:transparent
 }
-
-.nav-links {
-  display: flex;
-  gap: 28px;
-}
-
-.nav-links a {
-  font-family: monospace;
-  font-size: 11px;
-  letter-spacing: 2px;
-  color: var(--muted);
-  text-transform: uppercase;
-}
-
-.nav-links a:hover {
-  color: var(--cyan);
-}
+.btn.primary{background:var(--cyan);color:#07111c}
+.btn:hover{transform:translateY(-3px);box-shadow:0 8px 28px #19c5d92b}
 
 /* HERO */
 
-.hero {
-  padding: 85px 0 35px;
-  min-height: 510px;
+.hero{
+  min-height:620px;display:grid;
+  grid-template-columns:1.25fr .75fr;
+  align-items:center;gap:45px;padding:90px 0 75px
+}
+.eyebrow{
+  font:11px monospace;letter-spacing:3px;
+  color:var(--cyan);margin-bottom:20px
+}
+h1{
+  font-size:clamp(42px,6vw,75px);
+  line-height:1.07;letter-spacing:-3px;
+  font-weight:850
+}
+h1 span{
+  display:block;color:var(--cyan);
+  text-shadow:0 0 35px #19c5d92b
+}
+.hero h2{
+  font-size:15px;font-weight:500;
+  color:#d5deeb;margin:25px 0 12px
+}
+.hero p{color:var(--muted);max-width:600px;font-size:14px}
+.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
+.tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:30px}
+.tag{
+  padding:5px 10px;border:1px solid var(--border);
+  border-radius:4px;color:#b8c8d8;
+  font:10px monospace;letter-spacing:1px
 }
 
-.eyebrow {
-  color: var(--cyan);
-  font-family: monospace;
-  font-size: 12px;
-  letter-spacing: 4px;
-  margin-bottom: 20px;
+/* HERO VISUAL */
+
+.visual{
+  height:355px;border:1px solid var(--border);
+  border-radius:18px;background:
+  radial-gradient(circle at 50% 40%,#19c5d91d,transparent 60%),
+  linear-gradient(145deg,#142236,#0b1220);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden
+}
+.visual:before{
+  content:"";position:absolute;inset:0;
+  background-image:
+  linear-gradient(#19c5d91b 1px,transparent 1px),
+  linear-gradient(90deg,#19c5d91b 1px,transparent 1px);
+  background-size:25px 25px
+}
+.visual-inner{
+  position:relative;text-align:center;
+  animation:float 5s ease-in-out infinite
+}
+.visual-icon{font-size:100px;line-height:1.5}
+.visual-inner h3{color:var(--cyan);font:12px monospace;letter-spacing:3px}
+.visual-inner p{font-size:11px;color:var(--muted);margin-top:8px}
+.visual-label{
+  position:absolute;font:10px monospace;color:var(--cyan);
+  background:#0b1725;padding:6px 10px;
+  border:1px solid var(--border);border-radius:5px
+}
+.label1{top:20px;left:18px}
+.label2{right:18px;bottom:25px}
+.label3{right:20px;top:45px}
+
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-12px)}
 }
 
-h1 {
-  font-size: clamp(38px, 7vw, 76px);
-  line-height: 1.1;
-  font-weight: 900;
-  letter-spacing: -2px;
-}
+/* STATS */
 
-.subtitle {
-  font-family: monospace;
-  letter-spacing: 5px;
-  color: #c5c5d1;
-  font-size: 12px;
-  margin: 20px 0;
+.stats{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  padding:25px 0;gap:15px
 }
-
-.line {
-  width: 36px;
-  height: 2px;
-  background: var(--cyan);
-  margin: 20px 0;
-}
-
-.intro {
-  max-width: 570px;
-  font-size: 14px;
-  color: var(--muted);
-}
-
-.tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 28px;
-}
-
-.tag {
-  border: 1px solid var(--cyan);
-  padding: 5px 12px;
-  font-family: monospace;
-  font-size: 10px;
-  letter-spacing: 1px;
-  color: var(--cyan);
-}
-
-/* CONTACT STRIP */
-
-.contact-strip {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 25px;
-  border-top: 1px solid var(--border);
-  padding: 25px 0;
-  font-family: monospace;
-  font-size: 11px;
-  color: var(--muted);
-}
+.stat{text-align:center}
+.stat strong{display:block;font-size:28px;color:var(--cyan)}
+.stat span{font:10px monospace;letter-spacing:1px;color:var(--muted)}
 
 /* SECTIONS */
 
-section {
-  padding: 75px 0;
-  border-bottom: 1px solid var(--border);
+section{padding:95px 0;border-bottom:1px solid var(--border)}
+.section-top{margin-bottom:35px}
+.kicker{font:11px monospace;color:var(--cyan);letter-spacing:3px}
+.section-top h2{font-size:34px;line-height:1.2;margin:10px 0}
+.section-top p{font-size:13px;color:var(--muted);max-width:650px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.card{
+  background:linear-gradient(145deg,#122035,#0d1523);
+  border:1px solid var(--border);border-radius:var(--radius);
+  padding:25px;transition:transform .3s,border-color .3s,box-shadow .3s
+}
+.card:hover{
+  transform:translateY(-6px);border-color:#19c5d977;
+  box-shadow:0 15px 35px #0004
+}
+.card-icon{font-size:25px;margin-bottom:15px}
+.card small{font:10px monospace;color:var(--cyan);letter-spacing:2px}
+.card h3{font-size:19px;margin:8px 0}
+.card p{font-size:13px;color:var(--muted)}
+.card .tools{font:10px monospace;color:#8faac1;margin-top:18px}
+
+/* PROJECT FILTER */
+
+.filters{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:24px}
+.filter{
+  background:transparent;color:var(--muted);
+  border:1px solid var(--border);border-radius:5px;
+  padding:8px 14px;font:11px monospace;cursor:pointer
+}
+.filter.selected,.filter:hover{
+  border-color:var(--cyan);color:var(--cyan)
+}
+.project{display:flex;flex-direction:column;min-height:225px}
+.project .project-type{font:10px monospace;color:var(--cyan)}
+.project .more{
+  margin-top:auto;padding-top:20px;color:var(--cyan);
+  font:11px monospace
 }
 
-.section-label {
-  font-family: monospace;
-  color: var(--cyan);
-  font-size: 11px;
-  letter-spacing: 3px;
-}
+/* TIMELINE */
 
-h2 {
-  font-size: 32px;
-  margin: 10px 0 30px;
+.timeline{border-left:1px solid var(--cyan);margin-left:8px;padding-left:28px}
+.job{position:relative;margin-bottom:35px}
+.job:before{
+  content:"";position:absolute;left:-34px;top:8px;
+  width:10px;height:10px;background:var(--cyan);
+  border-radius:50%;box-shadow:0 0 15px var(--cyan)
 }
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 18px;
-}
-
-.card {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  padding: 25px;
-  transition: .3s;
-}
-
-.card:hover {
-  border-color: var(--cyan);
-  transform: translateY(-4px);
-}
-
-.card h3 {
-  color: var(--white);
-  font-size: 17px;
-  margin-bottom: 12px;
-}
-
-.card p, .card li {
-  color: var(--muted);
-  font-size: 13px;
-}
-
-.card ul {
-  padding-left: 20px;
-  margin-top: 12px;
-}
-
-.card .category {
-  color: var(--cyan);
-  font-family: monospace;
-  font-size: 10px;
-  letter-spacing: 2px;
-  margin-bottom: 12px;
-}
+.job .date{font:11px monospace;color:var(--cyan)}
+.job h3{font-size:18px;margin:5px 0}
+.job p{color:var(--muted);font-size:13px}
 
 /* SKILLS */
 
-.skills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
+.skill-group{margin-bottom:25px}
+.skill-group h3{font-size:14px;margin-bottom:12px}
+.skills{display:flex;flex-wrap:wrap;gap:10px}
+.skill{
+  background:var(--surface);border:1px solid var(--border);
+  padding:9px 13px;border-radius:5px;
+  font:11px monospace;color:#c4d5e5
 }
 
-.skill {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  padding: 12px 20px;
-  font-family: monospace;
-  font-size: 12px;
-  color: var(--cyan);
+/* CONTACT */
+
+.contact-box{
+  background:linear-gradient(135deg,#12273b,#101a2a);
+  border:1px solid #19c5d94a;border-radius:16px;
+  padding:40px;text-align:center
+}
+.contact-box h2{font-size:32px}
+.contact-box p{color:var(--muted);font-size:13px;margin:12px auto;max-width:580px}
+footer{padding:35px 0;text-align:center;color:var(--muted);font:11px monospace}
+footer span{color:var(--cyan)}
+
+/* SCROLL ANIMATIONS */
+
+.reveal{
+  opacity:0;transform:translateY(25px);
+  transition:opacity .7s ease,transform .7s ease
+}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* PROJECT DETAIL WINDOW */
+
+.modal{
+  display:none;position:fixed;inset:0;z-index:200;
+  background:#030711dd;backdrop-filter:blur(8px);
+  align-items:center;justify-content:center;padding:20px
+}
+.modal.open{display:flex}
+.modal-content{
+  width:min(560px,100%);max-height:85vh;overflow:auto;
+  background:var(--surface);border:1px solid var(--cyan);
+  padding:30px;border-radius:14px;position:relative
+}
+.modal-content h3{font-size:23px;margin-bottom:12px}
+.modal-content p{font-size:13px;color:var(--muted);white-space:pre-line}
+.close{
+  position:absolute;right:15px;top:10px;
+  border:0;background:none;color:var(--cyan);
+  font-size:25px;cursor:pointer
 }
 
-/* EXPERIENCE */
-
-.timeline {
-  border-left: 2px solid var(--cyan);
-  padding-left: 25px;
-}
-
-.timeline-item {
-  margin-bottom: 30px;
-}
-
-.timeline-item h3 {
-  font-size: 18px;
-}
-
-.timeline-item .date {
-  color: var(--cyan);
-  font-family: monospace;
-  font-size: 11px;
-}
-
-.timeline-item p {
-  color: var(--muted);
-  font-size: 14px;
-  margin-top: 8px;
-}
-
-/* FOOTER */
-
-footer {
-  padding: 40px 0;
-  text-align: center;
-  color: var(--muted);
-  font-family: monospace;
-  font-size: 12px;
-}
-
-.highlight {
-  color: var(--cyan);
-}
-
-.btn {
-  display: inline-block;
-  border: 1px solid var(--cyan);
-  color: var(--cyan);
-  padding: 10px 22px;
-  margin-top: 20px;
-  font-family: monospace;
-  font-size: 12px;
-}
-
-.btn:hover {
-  background: var(--cyan);
-  color: var(--bg);
-}
-
-@media(max-width: 700px) {
-  .container {
-    width: 90%;
+@media(max-width:800px){
+  .hero{grid-template-columns:1fr;padding-top:65px}
+  .visual{height:270px}
+  .navlinks{
+    display:none;position:absolute;top:76px;left:0;width:100%;
+    padding:20px;background:#0c1422;
+    flex-direction:column;align-items:flex-start;
+    border-bottom:1px solid var(--border)
   }
-
-  .nav-content {
-    flex-direction: column;
-    padding: 12px 0;
-    gap: 12px;
+  .navlinks.open{display:flex}
+  .menu{display:block}
+  .grid{grid-template-columns:1fr}
+  section{padding:70px 0}
+  .section-top h2{font-size:28px}
+}
+@media(max-width:450px){
+  .container{width:90%}
+  h1{letter-spacing:-2px}
+  .stats{grid-template-columns:1fr 1fr}
+  .contact-box{padding:25px 18px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{
+    scroll-behavior:auto!important;
+    animation:none!important;
+    transition:none!important
   }
-
-  .nav-links {
-    gap: 12px;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-
-  .nav-links a {
-    font-size: 9px;
-  }
-
-  .hero {
-    padding-top: 60px;
-  }
-
-  .grid {
-    grid-template-columns: 1fr;
-  }
-
-  h2 {
-    font-size: 26px;
-  }
+  .reveal{opacity:1;transform:none}
 }
 </style>
 </head>
 
 <body>
 
-<!-- NAVIGATION -->
+<div class="glow one"></div>
+<div class="glow two"></div>
 
+<!-- NAVIGATION -->
 <nav>
-  <div class="container nav-content">
-    <div class="logo">AR · BIM</div>
-    <div class="nav-links">
-      <a href="#automation">Dynamo</a>
-      <a href="#plugins">Plugins</a>
-      <a href="#experience">Experience</a>
-      <a href="#skills">Skills</a>
-      <a href="#contact">Contact</a>
-    </div>
+<div class="container navbar">
+  <a href="#home" class="logo">AR<span>.</span> BIM</a>
+
+  <button class="menu" id="menu" aria-label="Toggle navigation">☰</button>
+
+  <div class="navlinks" id="navlinks">
+    <a href="#about">ABOUT</a>
+    <a href="#expertise">EXPERTISE</a>
+    <a href="#automation">AUTOMATION</a>
+    <a href="#projects">PROJECTS</a>
+    <a href="#experience">EXPERIENCE</a>
+    <a href="#contact">CONTACT</a>
   </div>
+</div>
 </nav>
 
 <!-- HERO -->
+<header class="container hero" id="home">
+<div>
+  <div class="eyebrow">WELCOME TO MY DIGITAL STUDIO / 2026</div>
 
-<header class="container hero">
-  <div class="eyebrow">— &nbsp; BIM PROFESSIONAL · INDIA</div>
+  <h1>AMAR <span>RATNAPARKHE.</span></h1>
 
-  <h1>AMAR RATNAPARKHE</h1>
+  <h2>BIM ENGINEERING · DIGITAL DELIVERY · AUTOMATION</h2>
 
-  <div class="subtitle">BUILDING INFORMATION MODELING</div>
-
-  <div class="line"></div>
-
-  <p class="intro">
-    BIM professional with 8 years of total professional experience,
-    combining architectural and structural BIM delivery,
-    international project exposure, team coordination and
-    an interest in BIM automation and digital delivery.
+  <p>
+    Transforming BIM workflows through engineering knowledge,
+    coordinated project delivery and technology-driven thinking.
+    Exploring smarter ways to design, coordinate and deliver
+    the built environment.
   </p>
 
+  <div class="actions">
+    <a href="#projects" class="btn primary">EXPLORE MY WORK ↗</a>
+    <a href="#contact" class="btn">LET'S CONNECT</a>
+  </div>
+
   <div class="tags">
-    <span class="tag">REVIT</span>
-    <span class="tag">NAVISWORKS</span>
+    <span class="tag">ARCHITECTURAL BIM</span>
+    <span class="tag">STRUCTURAL BIM</span>
     <span class="tag">DYNAMO</span>
     <span class="tag">PYREVIT</span>
-    <span class="tag">POWER BI</span>
-    <span class="tag">STRUCTURAL BIM</span>
-    <span class="tag">ARCHITECTURAL BIM</span>
+    <span class="tag">DIGITAL DELIVERY</span>
   </div>
-</header>
-
-<div class="container contact-strip">
-  <span>• INDIA</span>
-  <span>• BIM & DIGITAL DELIVERY</span>
-  <span>• <a href="https://www.linkedin.com/in/amar-ratnaparkhe-134846207/" target="_blank">LINKEDIN</a></span>
 </div>
 
-<!-- DYNAMO -->
+<div class="visual">
+  <span class="visual-label label1">BIM / 3D</span>
+  <span class="visual-label label2">DIGITAL ENGINEERING</span>
+  <span class="visual-label label3">AUTOMATION</span>
+  <div class="visual-inner">
+    <div class="visual-icon">⌘</div>
+    <h3>ENGINEERING THE FUTURE</h3>
+    <p>BUILD · COORDINATE · AUTOMATE</p>
+  </div>
+</div>
+</header>
 
-<section id="automation">
-  <div class="container">
-    <div class="section-label">01 / AUTOMATION</div>
-    <h2>Dynamo & BIM Automation</h2>
+<!-- STATISTICS -->
+<div class="container stats">
+  <div class="stat">
+    <strong>08+</strong>
+    <span>YEARS EXPERIENCE</span>
+  </div>
+  <div class="stat">
+    <strong>03</strong>
+    <span>CORE DISCIPLINES</span>
+  </div>
+  <div class="stat">
+    <strong>AEC</strong>
+    <span>INDUSTRY FOCUS</span>
+  </div>
+</div>
 
-    <div class="grid">
+<!-- ABOUT -->
+<section id="about">
+<div class="container reveal">
+  <div class="section-top">
+    <div class="kicker">01 / ABOUT ME</div>
+    <h2>Engineering Meets Technology.</h2>
+    <p>
+      A multidisciplinary professional bringing together
+      engineering, BIM project delivery, coordination and
+      an interest in automation and digital transformation.
+    </p>
+  </div>
 
-      <div class="card">
-        <div class="category">DYNAMO · REVIT</div>
-        <h3>Automated Sheet Management</h3>
-        <p>
-          Exploring automated sheet creation, sheet numbering,
-          naming and validation workflows using Dynamo and Excel.
-        </p>
-      </div>
-
-      <div class="card">
-        <div class="category">PYREVIT · REVIT API</div>
-        <h3>Revit Model Health Report</h3>
-        <p>
-          Developing a model health reporting workflow to
-          investigate views, sheets, rooms, imported elements
-          and model warnings.
-        </p>
-      </div>
-
-      <div class="card">
-        <div class="category">BIM PRODUCTIVITY</div>
-        <h3>Batch View & Sheet Automation</h3>
-        <p>
-          Exploring automated view renaming, sheet generation
-          and repetitive documentation tasks.
-        </p>
-      </div>
-
-      <div class="card">
-        <div class="category">BIM DATA</div>
-        <h3>Excel & Power BI Reporting</h3>
-        <p>
-          Exploring BIM resource tracking, workload reporting,
-          productivity dashboards and project data visualization.
-        </p>
-      </div>
-
+  <div class="grid">
+    <div class="card">
+      <div class="card-icon">🏗️</div>
+      <h3>Engineering Foundation</h3>
+      <p>
+        Civil Engineering background with architectural and
+        structural BIM project experience across international
+        project environments.
+      </p>
+    </div>
+    <div class="card">
+      <div class="card-icon">⚙️</div>
+      <h3>Technology Mindset</h3>
+      <p>
+        Developing automation workflows and exploring how
+        Python, Dynamo, pyRevit and data tools can improve
+        BIM productivity and delivery.
+      </p>
     </div>
   </div>
+</div>
 </section>
 
-<!-- PLUGINS -->
+<!-- EXPERTISE -->
+<section id="expertise">
+<div class="container reveal">
+  <div class="section-top">
+    <div class="kicker">02 / CORE EXPERTISE</div>
+    <h2>What I Bring to the Table.</h2>
+    <p>Engineering knowledge, project delivery and technology working together.</p>
+  </div>
 
-<section id="plugins">
-  <div class="container">
-    <div class="section-label">02 / TECHNICAL PROJECTS</div>
-    <h2>Revit & BIM Tools</h2>
-
-    <div class="grid">
-
-      <div class="card">
-        <div class="category">PYREVIT</div>
-        <h3>Model Health Tool</h3>
-        <p>
-          Learning Revit API and pyRevit development
-          through model inspection and quality reporting.
-        </p>
-      </div>
-
-      <div class="card">
-        <div class="category">DYNAMO</div>
-        <h3>Documentation Automation</h3>
-        <p>
-          Workflow development for batch operations,
-          view management and sheet creation.
-        </p>
-      </div>
-
+  <div class="grid">
+    <div class="card">
+      <div class="card-icon">🏢</div>
+      <small>01 / ARCHITECTURAL</small>
+      <h3>Architectural BIM</h3>
+      <p>Architectural modelling, documentation, project standards and coordinated model delivery.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🏗️</div>
+      <small>02 / STRUCTURAL</small>
+      <h3>Structural BIM</h3>
+      <p>Structural modelling, Revit documentation, model coordination and quality checks.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🔗</div>
+      <small>03 / COORDINATION</small>
+      <h3>BIM Coordination</h3>
+      <p>Multidisciplinary coordination, Navisworks clash reviews, revisions and issue tracking.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">📊</div>
+      <small>04 / DELIVERY</small>
+      <h3>Digital Delivery</h3>
+      <p>Team coordination, project standards, resource tracking and delivery workflows.</p>
     </div>
   </div>
+</div>
+</section>
+
+<!-- AUTOMATION -->
+<section id="automation">
+<div class="container reveal">
+  <div class="section-top">
+    <div class="kicker">03 / AUTOMATION LAB</div>
+    <h2>Making BIM Work Smarter.</h2>
+    <p>Practical learning and development in automation and productivity workflows.</p>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <small>PYREVIT / REVIT API</small>
+      <h3>Revit Model Health Report</h3>
+      <p>Exploring automated reporting of views, sheets, rooms, imported elements and model warnings.</p>
+      <div class="tools">PYREVIT · PYTHON · REVIT API</div>
+    </div>
+    <div class="card">
+      <small>DYNAMO / REVIT</small>
+      <h3>Automated Sheet Management</h3>
+      <p>Developing workflows for batch sheet creation, naming and validation using spreadsheet data.</p>
+      <div class="tools">DYNAMO · EXCEL · REVIT</div>
+    </div>
+    <div class="card">
+      <small>BIM PRODUCTIVITY</small>
+      <h3>Documentation Automation</h3>
+      <p>Exploring automated view renaming, batch operations and repetitive documentation tasks.</p>
+      <div class="tools">DYNAMO · REVIT</div>
+    </div>
+    <div class="card">
+      <small>BIM DATA / REPORTING</small>
+      <h3>Resource & Workload Dashboard</h3>
+      <p>Developing reporting approaches for resource allocation, workload and productivity insights.</p>
+      <div class="tools">EXCEL · POWER BI</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+<div class="container reveal">
+  <div class="section-top">
+    <div class="kicker">04 / SELECTED WORK</div>
+    <h2>Projects & Case Studies.</h2>
+    <p>Examples of project experience and personal technical development. Detailed case studies and verified outcomes can be added as the portfolio grows.</p>
+  </div>
+
+  <div class="filters">
+    <button class="filter selected" data-filter="all">ALL</button>
+    <button class="filter" data-filter="structural">STRUCTURAL BIM</button>
+    <button class="filter" data-filter="architectural">ARCHITECTURAL BIM</button>
+    <button class="filter" data-filter="automation">AUTOMATION</button>
+    <button class="filter" data-filter="coordination">COORDINATION</button>
+  </div>
+
+  <div class="grid" id="projectGrid">
+
+    <article class="card project" data-category="automation"
+      data-title="Revit Model Health Report"
+      data-detail="OBJECTIVE: Explore a structured Revit model health reporting workflow.\n\nWORKFLOW: Investigate views, sheets, rooms, imported elements and model warnings.\n\nTOOLS: pyRevit, Python and Revit API learning.\n\nSTATUS: Personal development project. Add screenshots and verified results.">
+      <div class="project-type">AUTOMATION / PYREVIT</div>
+      <h3>Revit Model Health Report</h3>
+      <p>Model inspection and reporting workflow development.</p>
+      <div class="tools">PYREVIT · REVIT API</div>
+      <div class="more">VIEW CASE STUDY ↗</div>
+    </article>
+
+    <article class="card project" data-category="automation"
+      data-title="Automated Sheet Management"
+      data-detail="OBJECTIVE: Reduce repetitive documentation operations.\n\nWORKFLOW: Spreadsheet-driven sheet number and name creation with validation.\n\nTOOLS: Dynamo, Excel and Revit.\n\nSTATUS: Personal development project. Add actual workflow screenshots.">
+      <div class="project-type">AUTOMATION / DYNAMO</div>
+      <h3>Automated Sheet Management</h3>
+      <p>Spreadsheet-driven sheet creation and validation.</p>
+      <div class="tools">DYNAMO · EXCEL · REVIT</div>
+      <div class="more">VIEW CASE STUDY ↗</div>
+    </article>
+
+    <article class="card project" data-category="structural"
+      data-title="Structural BIM Delivery"
+      data-detail="DISCIPLINE: Structural BIM.\n\nSCOPE: Structural Revit modelling, documentation, revisions and project coordination.\n\nTOOLS: Autodesk Revit.\n\nAdd approved, non-confidential project screenshots and your precise contribution.">
+      <div class="project-type">STRUCTURAL BIM</div>
+      <h3>Structural BIM Delivery</h3>
+      <p>Structural modelling and documentation experience.</p>
+      <div class="tools">REVIT · STRUCTURAL BIM</div>
+      <div class="more">VIEW CASE STUDY ↗</div>
+    </article>
+
+    <article class="card project" data-category="architectural"
+      data-title="Architectural BIM Experience"
+      data-detail="DISCIPLINE: Architectural BIM.\n\nSCOPE: Architectural modelling, documentation and project coordination.\n\nAdd your project type, software, deliverables and approved screenshots.">
+      <div class="project-type">ARCHITECTURAL BIM</div>
+      <h3>Architectural BIM Projects</h3>
+      <p>International architectural modelling and documentation experience.</p>
+      <div class="tools">REVIT · AUTOCAD</div>
+      <div class="more">VIEW CASE STUDY ↗</div>
+    </article>
+
+    <article class="card project" data-category="coordination"
+      data-title="Multidisciplinary Coordination"
+      data-detail="OBJECTIVE: Support coordinated model delivery.\n\nSCOPE: Model reviews, clash investigation, revisions and coordination with architectural and MEP disciplines.\n\nTOOLS: Navisworks and Revit.\n\nAdd real examples and approved clash screenshots.">
+      <div class="project-type">BIM COORDINATION</div>
+      <h3>Multidisciplinary Coordination</h3>
+      <p>Model reviews and clash investigation workflows.</p>
+      <div class="tools">NAVISWORKS · REVIT</div>
+      <div class="more">VIEW CASE STUDY ↗</div>
+    </article>
+
+  </div>
+</div>
 </section>
 
 <!-- EXPERIENCE -->
-
 <section id="experience">
-  <div class="container">
-    <div class="section-label">03 / PROFESSIONAL JOURNEY</div>
-    <h2>Work Experience</h2>
-
-    <div class="timeline">
-
-      <div class="timeline-item">
-        <div class="date">2026</div>
-        <h3>Senior Engineer – Structural BIM</h3>
-        <p>Qubatic Engineers Pvt. Ltd.</p>
-        <p>
-          Structural BIM delivery for UK projects,
-          team coordination, Revit model management,
-          multidisciplinary coordination, Navisworks
-          clash reviews and quality checks.
-        </p>
-      </div>
-
-      <div class="timeline-item">
-        <div class="date">PREVIOUS EXPERIENCE</div>
-        <h3>Structural BIM Engineer</h3>
-        <p>Neilsoft</p>
-        <p>
-          Structural BIM project experience, Revit modelling
-          and international project delivery.
-        </p>
-      </div>
-
-      <div class="timeline-item">
-        <div class="date">EARLIER EXPERIENCE</div>
-        <h3>Architectural & Structural BIM</h3>
-        <p>Previous BIM project experience</p>
-        <p>
-          Architectural and structural modelling,
-          international project exposure, coordination
-          and BIM documentation.
-        </p>
-      </div>
-
-    </div>
+<div class="container reveal">
+  <div class="section-top">
+    <div class="kicker">05 / CAREER JOURNEY</div>
+    <h2>Professional Experience.</h2>
+    <p>Experience across engineering, BIM delivery and coordination.</p>
   </div>
+
+  <div class="timeline">
+
+    <div class="job">
+      <div class="date">APRIL 2026 – DECEMBER 2026</div>
+      <h3>Senior Engineer | Structural BIM</h3>
+      <p>Qubatic Engineers Pvt. Ltd.</p>
+      <p>
+        Structural BIM delivery for UK projects, team coordination,
+        Revit modelling, multidisciplinary coordination,
+        Navisworks clash reviews and quality checks.
+      </p>
+    </div>
+
+    <div class="job">
+      <div class="date">PREVIOUS EXPERIENCE</div>
+      <h3>Structural BIM Engineer</h3>
+      <p>Neilsoft</p>
+      <p>Structural BIM project experience and international project delivery.</p>
+    </div>
+
+    <div class="job">
+      <div class="date">EARLIER CAREER</div>
+      <h3>Architectural & Structural BIM</h3>
+      <p>Previous professional experience</p>
+      <p>Architectural and structural BIM modelling, documentation and project support.</p>
+    </div>
+
+  </div>
+  <p style="font-size:11px;color:var(--muted)">
+    Note: Verify and update all employer names and employment dates before publishing.
+  </p>
+</div>
 </section>
 
 <!-- SKILLS -->
-
 <section id="skills">
-  <div class="container">
-    <div class="section-label">04 / TECHNICAL CAPABILITIES</div>
-    <h2>Skills & Technologies</h2>
+<div class="container reveal">
+  <div class="section-top">
+    <div class="kicker">06 / TECHNOLOGY STACK</div>
+    <h2>Tools & Capabilities.</h2>
+    <p>Software, engineering and developing automation capabilities.</p>
+  </div>
 
+  <div class="skill-group">
+    <h3>BIM & DESIGN</h3>
     <div class="skills">
       <span class="skill">Autodesk Revit</span>
-      <span class="skill">Navisworks Manage</span>
-      <span class="skill">Dynamo</span>
-      <span class="skill">pyRevit</span>
-      <span class="skill">Revit API – Learning</span>
-      <span class="skill">Python – Learning</span>
-      <span class="skill">Power BI</span>
       <span class="skill">AutoCAD</span>
+      <span class="skill">Navisworks</span>
       <span class="skill">Scan to BIM</span>
-      <span class="skill">BIM Coordination</span>
-      <span class="skill">BIM QA/QC</span>
-      <span class="skill">Team Leadership</span>
-      <span class="skill">ISO 19650 – Learning</span>
     </div>
   </div>
+
+  <div class="skill-group">
+    <h3>AUTOMATION & PROGRAMMING</h3>
+    <div class="skills">
+      <span class="skill">Dynamo</span>
+      <span class="skill">pyRevit</span>
+      <span class="skill">Python – Learning</span>
+      <span class="skill">Revit API – Learning</span>
+    </div>
+  </div>
+
+  <div class="skill-group">
+    <h3>DATA & MANAGEMENT</h3>
+    <div class="skills">
+      <span class="skill">Microsoft Excel</span>
+      <span class="skill">Power BI</span>
+      <span class="skill">BIM Coordination</span>
+      <span class="skill">BIM QA/QC</span>
+      <span class="skill">Team Coordination</span>
+      <span class="skill">Project Delivery</span>
+    </div>
+  </div>
+</div>
 </section>
 
 <!-- CONTACT -->
-
 <section id="contact">
-  <div class="container">
-    <div class="section-label">05 / GET IN TOUCH</div>
-    <h2>Let's Connect</h2>
-
-    <p class="intro">
-      Interested in BIM automation, digital delivery,
-      international BIM projects and professional
-      collaboration.
+<div class="container reveal">
+  <div class="contact-box">
+    <div class="kicker">07 / LET'S CONNECT</div>
+    <h2>Let's Build Something Better.</h2>
+    <p>
+      Open to opportunities in BIM Engineering, BIM Automation,
+      Digital Delivery and international AEC collaboration.
+      Let's connect and explore possibilities.
     </p>
 
-    <a class="btn"
-       href="https://www.linkedin.com/in/amar-ratnaparkhe-134846207/"
-       target="_blank">
-       CONNECT ON LINKEDIN →
-    </a>
+    <div class="actions" style="justify-content:center">
+      <a class="btn primary"
+        href="https://www.linkedin.com/in/amar-ratnaparkhe-134846207/"
+        target="_blank" rel="noopener">
+        LINKEDIN ↗
+      </a>
+      <a class="btn" href="mailto:YOUR_EMAIL_ADDRESS">
+        EMAIL ME ↗
+      </a>
+    </div>
   </div>
+</div>
 </section>
 
 <footer>
   <div class="container">
     © 2026 AMAR RATNAPARKHE
-    <br>
-    <span class="highlight">BUILDING BETTER BIM WORKFLOWS.</span>
+    <br><br>
+    <span>ENGINEERING THE FUTURE OF BIM.</span>
   </div>
 </footer>
 
+<!-- PROJECT DETAIL WINDOW -->
+<div class="modal" id="modal" role="dialog" aria-modal="true"
+  aria-labelledby="modalTitle">
+  <div class="modal-content">
+    <button class="close" id="closeModal" aria-label="Close">×</button>
+    <div class="kicker">PROJECT DETAILS</div>
+    <h3 id="modalTitle"></h3>
+    <p id="modalText"></p>
+  </div>
+</div>
+
+<script>
+// MOBILE NAVIGATION
+const menu = document.getElementById("menu");
+const navlinks = document.getElementById("navlinks");
+
+menu.addEventListener("click", () => {
+  navlinks.classList.toggle("open");
+});
+
+navlinks.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    navlinks.classList.remove("open");
+  });
+});
+
+// SCROLL REVEAL
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, {threshold: 0.12});
+
+document.querySelectorAll(".reveal").forEach(element => {
+  revealObserver.observe(element);
+});
+
+// PROJECT FILTERS
+const filters = document.querySelectorAll(".filter");
+const projects = document.querySelectorAll(".project");
+
+filters.forEach(button => {
+  button.addEventListener("click", () => {
+    filters.forEach(item => item.classList.remove("selected"));
+    button.classList.add("selected");
+
+    const selected = button.dataset.filter;
+
+    projects.forEach(project => {
+      const show = selected === "all" ||
+                   project.dataset.category === selected;
+      project.style.display = show ? "flex" : "none";
+    });
+  });
+});
+
+// PROJECT DETAIL WINDOWS
+const modal = document.getElementById("modal");
+const modalTitle = document.getElementById("modalTitle");
+const modalText = document.getElementById("modalText");
+
+projects.forEach(project => {
+  project.style.cursor = "pointer";
+  project.addEventListener("click", () => {
+    modalTitle.textContent = project.dataset.title;
+    modalText.textContent = project.dataset.detail;
+    modal.classList.add("open");
+    document.getElementById("closeModal").focus();
+  });
+});
+
+function closeProjectModal() {
+  modal.classList.remove("open");
+}
+
+document.getElementById("closeModal")
+  .addEventListener("click", closeProjectModal);
+
+modal.addEventListener("click", event => {
+  if (event.target === modal) closeProjectModal();
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") closeProjectModal();
+});
+</script>
+
 </body>
 </html>
-
