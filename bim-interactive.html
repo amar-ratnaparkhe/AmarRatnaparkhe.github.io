@@ -6,8 +6,8 @@
 <title>Interactive BIM digital twin</title>
 <style>
 *{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;font-family:Arial,sans-serif;background:#091421;color:#e0f6fb}
-#viewer{position:relative;width:100%;height:100%;min-height:340px;overflow:hidden;background:radial-gradient(ellipse at 48% 42%,#294459,#102334 55%,#091421 90%)}
+html,body{margin:0;width:100%;height:100%;font-family:Arial,sans-serif;background:transparent;color:#e0f6fb}
+#viewer{position:relative;width:100%;height:100%;min-height:340px;overflow:hidden;background:transparent}
 canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 canvas:active{cursor:grabbing}
 .controls{position:absolute;bottom:12px;right:12px;display:flex;gap:7px;z-index:3}
@@ -283,3 +283,5 @@ controls();requestAnimationFrame(draw);
 </script>
 </body>
 </html>
+
+
