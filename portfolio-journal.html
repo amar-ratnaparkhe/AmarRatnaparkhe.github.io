@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio Journal</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#34382f;--muted:#6c7163;--paper:#f6eedb;--edge:#d6c6a5;--accent:#a54f38;--hand:"Segoe Print","Bradley Hand","Ink Free","Comic Sans MS",cursive}
+body{margin:0;min-height:100vh;color:var(--ink);background:radial-gradient(ellipse at 50% 35%,#e6e1d4 0%,#c9c5b7 68%,#b6b2a5 100%);font-family:Georgia,serif}
+button,input,textarea{font:inherit}
+button{cursor:pointer;color:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #a54f38;outline-offset:4px}
+.shell{max-width:1280px;margin:auto;padding:26px 38px 22px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:26px}
+.brand{font-size:12px;letter-spacing:3px;text-transform:uppercase;font-family:Arial,sans-serif;font-weight:600;display:flex;align-items:center;gap:10px}
+.brand svg{width:27px;height:27px}
+.tool,.nav{border:1px solid #a7a393;background:#eee9dd;border-radius:30px;padding:10px 18px;font:13px Arial,sans-serif;box-shadow:0 2px 4px #534b3020}
+.tool:hover,.nav:hover:not(:disabled){background:#fff6e4}
+.stage{perspective:2400px;position:relative;max-width:1120px;margin:auto}
+.book{position:relative;display:grid;grid-template-columns:1fr 1fr;min-height:clamp(420px,57vw,660px);background:#77543a;border:8px solid #79583e;border-radius:12px 18px 18px 12px;box-shadow:0 3px 0 #4c3525,0 8px 0 #8c6b4c,0 11px 0 #533b28,0 25px 38px #332d2860;isolation:isolate}
+.page{position:relative;overflow:hidden;background-color:var(--paper);background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.13' filter='url(%23n)'/%3E%3C/svg%3E");padding:clamp(22px,4vw,62px);display:flex;flex-direction:column;min-width:0}
+.page.left{border-radius:4px 0 0 8px;box-shadow:inset -18px 0 24px -19px #634a30,inset 3px 0 0 #dfd0af}
+.page.right{border-radius:0 9px 9px 0;box-shadow:inset 18px 0 24px -19px #634a30,inset -4px 0 0 #dfd0af}
+.page:after{content:"";pointer-events:none;position:absolute;inset:12px;border:1px solid #a9936828;border-radius:4px}
+.coverleft{background-color:#52604d;color:#f4e6c7;box-shadow:inset -18px 0 24px -19px #111!important}
+.coverleft:after{border:1px solid #e6d7ae80;inset:17px}
+.eyebrow,.folio,.caption,.hint{font:11px Arial,sans-serif;text-transform:uppercase;letter-spacing:2px;font-weight:600}
+.eyebrow{color:var(--accent);margin-bottom:16px}
+.folio{margin-top:auto;padding-top:16px;opacity:.65;display:flex;justify-content:space-between;gap:6px}
+.hand,h1,h2,.note{font-family:var(--hand);font-weight:400}
+h1{font-size:clamp(42px,6.2vw,92px);line-height:1.14;margin:10px 0 16px;letter-spacing:-.065em;overflow-wrap:anywhere}
+h2{font-size:clamp(29px,3.8vw,58px);line-height:1.19;margin:0 0 18px;letter-spacing:-.045em;overflow-wrap:anywhere}
+p{font-size:clamp(15px,1.5vw,21px);line-height:1.6;margin:0 0 16px}
+.covercontent{margin:auto 0}
+.rule{height:2px;width:80px;background:var(--accent);transform:rotate(-3deg);margin:5px 0 22px;border-radius:50%}
+.art{width:100%;display:block;max-height:300px;flex-shrink:1;min-height:100px}
+.coverleft .art{margin:auto 0;max-height:350px}
+.coverleft .eyebrow{color:#e4d3a8}
+.note{font-size:clamp(15px,1.7vw,25px);color:var(--accent);transform:rotate(-2deg);line-height:1.5}
+.paperclip{position:absolute;top:8px;right:9%;width:19px;height:52px;border:3px solid #9e8e6c;border-radius:12px;transform:rotate(9deg);box-shadow:1px 1px 2px #0004;z-index:2}
+.tag{display:inline-block;border:1px solid #9e997e;border-radius:50%;padding:5px 12px;margin:3px 5px 5px 0;font:13px var(--hand)}
+.artframe{border:1px solid #b2a381;padding:12px;background:#e9dfc5;transform:rotate(-1.5deg);margin:8px 0 18px;box-shadow:2px 4px 6px #49351d20}
+.caption{font-size:9px;letter-spacing:1.3px;margin-top:8px;color:var(--muted)}
+.contact{color:var(--accent);overflow-wrap:anywhere;font-family:var(--hand)}
+.controls{display:flex;justify-content:center;align-items:center;gap:17px;margin:32px 0 10px}
+.nav{min-width:105px;font-size:14px;padding:11px 19px}
+.nav:disabled{opacity:.4;cursor:default}
+.dots{display:flex;gap:8px;align-items:center}
+.dot{width:10px;height:10px;padding:0;border:1px solid #716e5e;border-radius:50%;background:transparent}
+.dot.active{background:#52604d;border-color:#52604d}
+.hint{text-align:center;color:#5f6256;letter-spacing:1.4px;font-size:10px;margin:14px 0}
+.flipper{position:absolute;top:8px;bottom:8px;width:calc(50% - 8px);z-index:5;transform-style:preserve-3d;pointer-events:none}
+.flipper.forward{left:50%;transform-origin:left center;animation:forward .8s cubic-bezier(.35,.05,.22,1) forwards}
+.flipper.backward{left:8px;transform-origin:right center;animation:backward .8s cubic-bezier(.35,.05,.22,1) forwards}
+.face{position:absolute;inset:0;backface-visibility:hidden;overflow:hidden;border-radius:4px 12px 12px 4px}
+.face.back{transform:rotateY(180deg);border-radius:12px 4px 4px 12px}
+.face .page{height:100%;padding:clamp(22px,4vw,62px)}
+@keyframes forward{0%{transform:rotateY(0)}50%{filter:brightness(.87)}100%{transform:rotateY(-180deg)}}
+@keyframes backward{0%{transform:rotateY(0)}50%{filter:brightness(.87)}100%{transform:rotateY(180deg)}}
+dialog{border:1px solid #a79a7b;border-radius:14px;background:#f6eedb;color:var(--ink);width:min(520px,94vw);max-height:90vh;padding:24px;box-shadow:0 20px 80px #0005}
+dialog::backdrop{background:#29282080}
+dialog h2{font-size:30px}
+label{display:block;font:13px Arial,sans-serif;margin:13px 0 5px}
+input,textarea{display:block;width:100%;background:#fffaf0;border:1px solid #b9ad90;border-radius:5px;padding:9px;color:var(--ink)}
+textarea{resize:vertical}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.primary{background:#52604d;color:white;border-color:#52604d}
+@media(max-width:700px){.shell{padding:16px 13px}.brand{font-size:10px;letter-spacing:1.5px}header{margin-bottom:15px}.tool{padding:8px 11px;font-size:11px}.book{min-height:460px;border-width:6px}.page{padding:16px 12px}.page:after{inset:6px}.coverleft:after{inset:8px}h1{font-size:clamp(24px,6.4vw,43px)}h2{font-size:clamp(21px,4.7vw,34px)}p{font-size:14px;line-height:1.45}.eyebrow,.folio,.caption{font-size:8px;letter-spacing:1px}.note{font-size:14px}.paperclip{width:12px;height:30px;border-width:2px}.face .page{padding:16px 12px}.flipper{top:6px;bottom:6px; width:calc(50% - 6px)}.flipper.backward{left:6px}.controls{gap:9px;margin-top:23px}.nav{min-width:75px;padding:9px}.artframe{padding:4px}.tag{font-size:11px;padding:3px 6px}.rule{width:42px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<main class="shell">
+<header><div class="brand"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 8 Q9 4 3 7 V24 Q10 21 16 26 Q22 21 29 24 V7 Q22 4 16 8 V26"></path></svg> Portfolio journal</div><button class="tool" id="edit">Edit portfolio</button></header>
+<section class="stage" aria-label="Interactive portfolio book"><div class="book" id="book"></div></section>
+<nav class="controls" aria-label="Book navigation"><button class="nav" id="prev">← Back</button><div class="dots" id="dots"></div><button class="nav" id="next" disabled="">Next →</button></nav>
+<div class="hint" id="hint" aria-live="polite">Spread 5 of 5 · Use arrows or tap the page edges</div>
+</main>
+<dialog id="editor"><form id="form"><h2>Edit your journal</h2><p style="font-size:14px">Personalize the sample pages. Changes are saved in this browser.</p>
+<label for="name">Your name</label><input id="name" required="" maxlength="48">
+<label for="role">Your role</label><input id="role" maxlength="65">
+<label for="intro">Short introduction</label><textarea id="intro" rows="3" maxlength="220"></textarea>
+<label for="bio">About you</label><textarea id="bio" rows="4" maxlength="450"></textarea>
+<label for="skills">Skills, separated by commas</label><input id="skills" maxlength="180">
+<label for="project1">Project one title</label><input id="project1" maxlength="45">
+<label for="desc1">Project one description</label><textarea id="desc1" rows="3" maxlength="300"></textarea>
+<label for="project2">Project two title</label><input id="project2" maxlength="45">
+<label for="desc2">Project two description</label><textarea id="desc2" rows="3" maxlength="300"></textarea>
+<label for="email">Contact email</label><input id="email" type="email" maxlength="100">
+<div class="actions"><button class="tool primary" type="submit">Save changes</button><button class="tool" type="button" id="cancel">Cancel</button><button class="tool" type="button" id="download">Download book</button></div>
+</form></dialog>
+<script id="seed" type="application/json">{"name":"Alex Morgan","role":"Creative Designer","intro":"A collection of ideas, designs and the stories behind them.","bio":"I am a multidisciplinary designer who enjoys turning everyday observations into thoughtful digital experiences. My work brings together research, visual storytelling and a love of detail.","skills":"Visual design, UX research, Prototyping, Branding","project1":"Field Notes","desc1":"A nature-inspired identity for a small outdoor journal. The concept pairs earthy colors with simple illustrations and a warm editorial voice.","project2":"Studio Portal","desc2":"A digital workspace concept that makes it easier for creative teams to organize projects, share feedback and keep their work moving.","email":"hello@example.com"}</script>
+<script>
+const $=id=>document.getElementById(id);
+const seed=JSON.parse($('seed').textContent);
+let data={...seed};
+try{const saved=JSON.parse(localStorage.getItem('journalPortfolio')||'null');if(saved&&typeof saved==='object')data={...data,...saved}}catch{}
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const landscape=`<svg class="art" viewBox="0 0 360 300" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Ink drawing of mountains and sun" role="img"><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="235" cy="72" r="31"/><path d="M25 199 L105 89 148 145 184 106 319 209 M32 204 L106 98 146 152 M104 90 L103 117 85 138 110 128 126 139 119 116 M184 107 L180 135 163 151 186 143 203 155 M6 215 Q59 184 100 201 T194 197 T350 210 M7 235 Q65 208 124 227 T246 222 T354 232 M10 257 Q80 238 154 256 T284 251 T352 253 M39 272 Q112 260 176 273 T318 273"/><path d="M61 167 l22 -24 m-17 31 23 -26 m-10 30 18 -23 m38 4 15 15 m-13 -6 19 20 m-8 -8 20 16 M217 151 l32 26 m-24 -19 34 29 m-20 -14 31 25 M34 223 l12 -15 12 15 m-18 -7 6 -8 0 22 M275 221 l11 -20 12 20 m-18 -9 6 -11 0 27"/><path d="M31 57 q13 -10 26 0 q12 -10 24 -1 M83 40 q9 -7 17 0 q8 -7 16 0 M15 284 Q158 290 343 283"/></g></svg>`;
+const abstractArt=`<svg class="art" viewBox="0 0 340 220" role="img" aria-label="Abstract botanical identity illustration"><rect width="340" height="220" fill="#d1d4b6"/><circle cx="230" cy="72" r="35" fill="#c27d50"/><g stroke="#52604d" stroke-width="2.5" fill="none"><path d="M65 216 Q98 140 157 40 M85 180 Q43 159 53 122 Q90 130 98 159 M102 144 Q65 117 78 87 Q109 100 115 123 M121 112 Q100 75 119 53 Q141 75 136 89 M144 71 Q141 36 164 21 Q177 47 151 65 M95 162 Q137 124 166 133 Q151 161 95 173 M119 122 Q154 90 181 100 Q164 127 117 136"/><path d="M0 194 Q75 172 150 195 T340 183 M0 205 Q90 187 158 207 T340 196"/></g></svg>`;
+const uiArt=`<svg class="art" viewBox="0 0 340 220" role="img" aria-label="Workspace interface concept"><rect width="340" height="220" fill="#d8c6a7"/><rect x="26" y="20" width="288" height="180" rx="8" fill="#f6eedb" stroke="#635843" stroke-width="2"/><path d="M26 43 H314 M89 43 V200" stroke="#9b8b70" fill="none"/><g fill="#a54f38"><circle cx="39" cy="32" r="3"/><circle cx="49" cy="32" r="3"/><circle cx="59" cy="32" r="3"/></g><g fill="#a69c82"><rect x="37" y="59" width="37" height="5" rx="2"/><rect x="37" y="75" width="29" height="5" rx="2"/><rect x="37" y="91" width="34" height="5" rx="2"/></g><rect x="105" y="58" width="106" height="8" rx="3" fill="#52604d"/><g fill="#d6d6bd"><rect x="105" y="81" width="91" height="48" rx="5"/><rect x="207" y="81" width="91" height="48" rx="5"/></g><g stroke="#9b8b70" stroke-width="4" stroke-linecap="round"><path d="M108 145 H276 M108 158 H255 M108 171 H233"/></g></svg>`;
+function page(side,html,num,extra=''){return `<article class="page ${side} ${extra}">${html}<div class="folio"><span>Portfolio journal</span><span>${String(num).padStart(2,'0')}</span></div></article>`}
+function spread(i){
+if(i===0)return [page('left',`<div class="eyebrow">The personal archive</div>${landscape}<div class="note" style="color:#e4d3a8">Collected works</div>`,1,'coverleft'),page('right',`<i class="paperclip"></i><div class="covercontent"><div class="eyebrow">Portfolio / Vol. 01</div><h1>${esc(data.name)}</h1><div class="rule"></div><div class="note">${esc(data.role)}</div><p style="margin-top:20px">${esc(data.intro)}</p></div>`,2)];
+if(i===1)return [page('left',`<div class="eyebrow">Chapter 01</div><h2>About me</h2><div class="rule"></div><p>${esc(data.bio)}</p>`,3),page('right',`<div class="eyebrow">My toolkit</div><h2>Skills & practice</h2><div>${String(data.skills).split(',').map(s=>`<span class="tag">${esc(s.trim())}</span>`).join('')}</div><div style="margin:auto 0;color:#68765d">${landscape}</div>`,4)];
+if(i===2)return [page('left',`<div class="eyebrow">Chapter 02 / Selected work</div><h2>${esc(data.project1)}</h2><div class="rule"></div><p>${esc(data.desc1)}</p>`,5),page('right',`<div class="eyebrow">Project 01</div><div class="artframe">${abstractArt}<div class="caption">Visual study / 01</div></div><div class="note">Project inspiration</div>`,6)];
+if(i===3)return [page('left',`<div class="eyebrow">Selected work</div><h2>${esc(data.project2)}</h2><div class="rule"></div><p>${esc(data.desc2)}</p>`,7),page('right',`<div class="eyebrow">Project 02</div><div class="artframe">${uiArt}<div class="caption">Interface study / 02</div></div><div class="note">Design concept</div>`,8)];
+return [page('left',`<div class="eyebrow">Chapter 03</div><h2>Get in touch</h2><div class="rule"></div><p>Have a project in mind? I would love to hear about it.</p><a class="contact" href="mailto:${esc(data.email)}">${esc(data.email)}</a>`,9),page('right',`<div class="eyebrow">End of volume</div><div class="covercontent"><h2>Thank you</h2><div class="rule"></div><div class="note">For turning the pages.</div><p style="margin-top:20px">— ${esc(data.name)}</p></div>`,10)];
+}
+let index=0,busy=false;const total=5;
+function render(){const p=spread(index);$('book').innerHTML=p.join('');$('prev').disabled=index===0;$('next').disabled=index===total-1;$('dots').innerHTML=Array.from({length:total},(_,i)=>`<button class="dot ${i===index?'active':''}" aria-label="Go to spread ${i+1}" ${i===index?'aria-current="page"':''} data-i="${i}"></button>`).join('');$('hint').textContent=`Spread ${index+1} of ${total} · Use arrows or tap the page edges`;}
+function go(target){if(busy||target<0||target>=total||target===index)return;const old=spread(index),fresh=spread(target),forward=target>index;busy=true;index=target;render();const flip=document.createElement('div');flip.className='flipper '+(forward?'forward':'backward');flip.innerHTML=`<div class="face">${old[forward?1:0]}</div><div class="face back">${fresh[forward?0:1]}</div>`;$('book').appendChild(flip);setTimeout(()=>{flip.remove();busy=false},850)}
+$('prev').onclick=()=>go(index-1);$('next').onclick=()=>go(index+1);
+$('dots').onclick=e=>{if(e.target.dataset.i!==undefined)go(Number(e.target.dataset.i))};
+$('book').addEventListener('click',e=>{if(e.target.closest('a,button'))return;const r=$('book').getBoundingClientRect();if(e.clientX>r.right-r.width*.13)go(index+1);else if(e.clientX<r.left+r.width*.13)go(index-1)});
+document.addEventListener('keydown',e=>{if($('editor').open)return;if(e.key==='ArrowRight'){e.preventDefault();go(index+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(index-1)}});
+let touchX=null;$('book').addEventListener('touchstart',e=>touchX=e.changedTouches[0].screenX,{passive:true});$('book').addEventListener('touchend',e=>{if(touchX===null)return;const dx=e.changedTouches[0].screenX-touchX;if(Math.abs(dx)>65)go(index+(dx<0?1:-1));touchX=null},{passive:true});
+const fields=Object.keys(seed);
+$('edit').onclick=()=>{fields.forEach(k=>$(k).value=data[k]||'');$('editor').showModal()};
+$('cancel').onclick=()=>$('editor').close();
+$('form').onsubmit=e=>{e.preventDefault();fields.forEach(k=>data[k]=$(k).value.trim());try{localStorage.setItem('journalPortfolio',JSON.stringify(data))}catch{}$('editor').close();render()};
+$('download').onclick=()=>{const clone=document.documentElement.cloneNode(true);clone.querySelector('#seed').textContent=JSON.stringify(data).replace(/</g,'\\u003c');clone.querySelector('#editor').removeAttribute('open');clone.querySelector('#book').innerHTML='';clone.querySelector('#dots').innerHTML='';const blob=new Blob(['<!DOCTYPE html>\n'+clone.outerHTML],{type:'text/html'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='portfolio-journal.html';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+render();
+</script>
+
+
+</body><div id="codex-browser-sidebar-comments-root" style="position: fixed; inset: 0px; pointer-events: none; z-index: 2147483647;"></div></html>
