@@ -1063,11 +1063,11 @@ const projectData = {
   architecture: {
     category: "REVIT / ARCHITECTURE",
     title: "Architectural BIM Modelling",
-    description: "A technical case-study template for presenting architectural BIM modelling capabilities and actual project deliverables.",
+   description: "Architectural BIM projects featuring 3D renders, floor plans, building sections, elevations and Revit models.",
     software: "Autodesk Revit",
     discipline: "Architecture",
     scope: "Model development & documentation",
-    status: "Evidence to be added",
+    status: "Project gallery available",
     workflow: [
       "Review project information and modelling requirements.",
       "Develop architectural building elements.",
@@ -1203,7 +1203,12 @@ function openProject(key) {
   document.getElementById("modalOutputs").innerHTML =
     data.outputs.map(item => `<li>${item}</li>`).join("");
 
-  modal.classList.add("open");
+document.getElementById("architectureGallery").hidden =
+  key !== "architecture";
+
+modal.classList.add("open");
+
+document.getElementById("archTrack").scrollLeft = 0;
   document.body.style.overflow = "hidden";
   document.getElementById("modalClose").focus();
 }
@@ -1276,6 +1281,15 @@ const observer = new IntersectionObserver(entries => {
 }, { threshold: 0.12 });
 
 document.querySelectorAll(".reveal").forEach(element => observer.observe(element));
+
+  function moveArchGallery(direction) {
+  const track = document.getElementById("archTrack");
+
+  track.scrollBy({
+    left: direction * track.clientWidth,
+    behavior: "smooth"
+  });
+}
 </script>
 
 </body>
