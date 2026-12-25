@@ -565,6 +565,47 @@ footer {
     transition-duration: .01ms !important;
   }
 }
+
+  .hero-model {
+  width: 100%;
+  height: 430px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid #294253;
+}
+
+.hero-model iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.hero h1 {
+  transform-origin: left center;
+  transition: transform .35s ease;
+}
+
+.hero h1:hover {
+  transform: scale(1.06);
+}
+
+.hero h1:hover span {
+  color: #80f4ff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero h1 {
+    transition: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .hero-model {
+    height: 340px;
+  }
+}
+  
 </style>
 </head>
 
@@ -636,12 +677,12 @@ footer {
       </div>
     </div>
 
-    <div class="hero-visual">
-      <div class="mono">TECHNICAL PORTFOLIO / 2026</div>
-      <div class="hero-mark">AR</div>
-      <div class="hero-bottom">
-        REVIT / NAVISWORKS / BIM DELIVERY
-      </div>
+<div class="hero-model">
+  <iframe
+    src="bim-interactive.html"
+    title="Interactive 3D BIM Building">
+  </iframe>
+</div>
     </div>
 
   </div>
