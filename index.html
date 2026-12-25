@@ -929,6 +929,51 @@ footer p { color: var(--muted); font: 10px var(--mono); }
     <h2 id="modalTitle">Project title</h2>
     <p id="modalDescription"></p>
 
+    <!-- ARCHITECTURE GALLERY -->
+<div id="architectureGallery" hidden>
+
+  <h3>Architectural Project Gallery</h3>
+
+  <div class="arch-track" id="archTrack">
+
+    <div class="arch-slide">
+      <img src="ARCH-PORT-IMG-01.png" alt="3D Render">
+      <h3>01 / 3D Render</h3>
+    </div>
+
+    <div class="arch-slide">
+      <iframe src="ARCH-PORT-IMG-02.pdf"
+              title="Floor Plan"></iframe>
+      <h3>02 / Floor Plan</h3>
+      <a href="ARCH-PORT-IMG-02.pdf" target="_blank">Open PDF ↗</a>
+    </div>
+
+    <div class="arch-slide">
+      <iframe src="ARCH-PORT-IMG-03.pdf"
+              title="Building Section"></iframe>
+      <h3>03 / Building Section</h3>
+      <a href="ARCH-PORT-IMG-03.pdf" target="_blank">Open PDF ↗</a>
+    </div>
+
+    <div class="arch-slide">
+      <img src="ARCH-PORT-IMG-04.png" alt="Elevation">
+      <h3>04 / Elevation</h3>
+    </div>
+
+    <div class="arch-slide">
+      <img src="ARCH-PORT-IMG-05.png" alt="Revit 3D Model">
+      <h3>05 / Revit 3D Model</h3>
+    </div>
+
+  </div>
+
+  <div class="arch-controls">
+    <button onclick="moveArchGallery(-1)">← Previous</button>
+    <button onclick="moveArchGallery(1)">Next →</button>
+  </div>
+
+</div>
+
     <div class="modal-details">
       <div class="modal-detail"><small>SOFTWARE</small><strong id="modalSoftware"></strong></div>
       <div class="modal-detail"><small>DISCIPLINE</small><strong id="modalDiscipline"></strong></div>
