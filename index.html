@@ -483,6 +483,71 @@ footer p { color: var(--muted); font: 10px var(--mono); }
   *,*::before,*::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
   .reveal { opacity: 1; transform: none; }
 }
+  /* Architecture Gallery */
+
+#architectureGallery {
+  margin: 25px 0;
+}
+
+.arch-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+}
+
+.arch-slide {
+  flex: 0 0 100%;
+  min-width: 0;
+  scroll-snap-align: start;
+  text-align: center;
+}
+
+.arch-slide img,
+.arch-slide iframe {
+  width: 100%;
+  height: 380px;
+  display: block;
+  border: none;
+  background: #10151d;
+}
+
+.arch-slide img {
+  object-fit: contain;
+}
+
+.arch-slide h3 {
+  color: var(--accent);
+}
+
+.arch-slide a {
+  color: var(--accent);
+}
+
+.arch-controls {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 15px;
+}
+
+.arch-controls button {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  padding: 10px 16px;
+}
+
+.arch-controls button:hover {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+@media(max-width:600px) {
+  .arch-slide img,
+  .arch-slide iframe {
+    height: 250px;
+  }
+}
 </style>
 </head>
 
